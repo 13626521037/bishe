@@ -27,8 +27,7 @@
 				  </el-select>
 				</div>
 				<div class="remember_view" v-if="loginType==1">
-					<el-checkbox v-model="rememberPassword" label="记住密码" size="large" :true-label="true"
-						:false-label="false" />
+					<el-checkbox v-model="rememberPassword" label="记住密码" size="large" />
 				</div>
 				<div class="btn_view">
 					<el-button class="login" v-if="loginType==1" type="success" @click="handleLogin">登录</el-button>
@@ -84,21 +83,44 @@
 			
 			return;
 		}
+		// 先判断 userList 是否有数据
+ 	 	if (userList.value.length === 0) {
+    		context?.$toolUtil.message('未获取到用户角色信息，请刷新页面重试', 'error');
+    		return;
+  		}
 		if (userList.value.length > 1) {
 			if (!loginForm.value.role) {
 				context?.$toolUtil.message('请选择角色', 'error')
 				verifySlider.reset()
 				return;
 			}
-			for (let i = 0; i < menus.value.length; i++) {
-				if (menus.value[i].roleName == loginForm.value.role) {
-					tableName.value = menus.value[i].tableName;
-				}
-			}
-		} else {
-			tableName.value = userList.value[0].tableName;
-			loginForm.value.role = userList.value[0].roleName;
-		}
+		// 	for (let i = 0; i < menus.value.length; i++) {
+		// 		if (menus.value[i].roleName == loginForm.value.role) {
+		// 			tableName.value = menus.value[i].tableName;
+		// 		}
+		// 	}
+		// } else {
+		// 	tableName.value = userList.value[0].tableName;
+		// 	loginForm.value.role = userList.value[0].roleName;
+		// }
+		    const matchedMenu = menus.value.find(item => item.roleName === loginForm.value.role);
+   	 if (matchedMenu) {
+      tableName.value = matchedMenu.tableName;
+    } else {
+      context?.$toolUtil.message('未找到匹配的角色信息', 'error');
+      return;
+    }
+  } else {
+    // 确保 userList[0] 存在且有 tableName
+    if (userList.value[0] && userList.value[0].tableName) {
+      tableName.value = userList.value[0].tableName;
+      loginForm.value.role = userList.value[0].roleName;
+    } else {
+      context?.$toolUtil.message('用户角色信息不完整', 'error');
+      return;
+    }
+  }
+
 		login()
 	}
 	const login = () => {
@@ -130,13 +152,21 @@
 	//获取菜单
 	const getMenu=()=> {
 		let arr = menu.list()
-		menus.value = arr
-		for (let i = 0; i < menus.value.length; i++) {
-			if (menus.value[i].hasFrontLogin=='是') {
-				userList.value.push(menus.value[i])
-			}
-		}
+		menus.value = arr || []; // 确保为数组，避免null
+		userList.value=[];
+  // 先判断是否为有效数组再循环
+  if (Array.isArray(menus.value) && menus.value.length > 0) {
+    for (let i = 0; i < menus.value.length; i++) {
+      if (menus.value[i].hasFrontLogin === '是') {
+        userList.value.push(menus.value[i])
+      }
     }
+  }
+  // 处理用户列表默认值
+  if (userList.value.length > 0 && !loginForm.value.role) {
+    loginForm.value.role = userList.value[0].roleName
+  }
+}
 	//初始化
 	const init = () => {
 		getMenu();
@@ -145,7 +175,15 @@
 		if (form) {
 			loginForm.value = JSON.parse(form)
 		}else {
-			loginForm.value.role = userList.value[0].roleName
+			 // 先判断 userList 是否有数据，再赋值
+   			 if (userList.value.length > 0) {
+      			loginForm.value.role = userList.value[0].roleName;
+   			 } else {
+      	// 处理无数据的情况（如默认值或提示）
+      		loginForm.value.role = '';
+     	 // 可选：提示用户无法获取角色信息
+      		// context?.$toolUtil.message('无法获取用户角色，请刷新页面重试', 'warning');
+    }
 		}
 	}
 	onMounted(()=>{

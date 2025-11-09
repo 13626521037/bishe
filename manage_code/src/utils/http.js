@@ -14,7 +14,11 @@ const http = axios.create({
 })
 // 请求拦截
 http.interceptors.request.use(config => {
-    config.headers['Token'] = toolUtil.storageGet('Token') // 请求头带上token
+    // config.headers['Token'] = toolUtil.storageGet('Token') // 请求头带上token
+    const token = localStorage.getItem('Token');
+    if(token){
+        config.headers['token']= token;
+    }
     return config
 }, error => {
     return Promise.reject(error)

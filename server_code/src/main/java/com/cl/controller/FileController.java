@@ -73,6 +73,7 @@ public class FileController{
  		 * 并且项目路径不能存在中文、空格等特殊字符
  		 */
 //		FileUtils.copyFile(dest, new File("D:\\cl123456\\src\\main\\resources\\static\\file"+"/"+fileName)); /**修改了路径以后请将该行最前面的//注释去掉**/
+		FileUtils.copyFile(dest, new File("D:\\xydzsc\\server_code\\src\\main\\resources\\static\\file\\" + fileName));
 		if(StringUtils.isNotBlank(type) && type.equals("1")) {
 			ConfigEntity configEntity = configService.selectOne(new EntityWrapper<ConfigEntity>().eq("name", "faceFile"));
 			if(configEntity==null) {

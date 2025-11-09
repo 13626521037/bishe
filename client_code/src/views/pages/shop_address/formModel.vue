@@ -24,6 +24,19 @@
 							<el-radio label="否"></el-radio>
 						</el-radio-group>
 					</el-form-item>
+					      <!-- 详细地址（核心：添加语音输入组件） -->
+      				<el-form-item label="详细地址" prop="address">
+       					 <el-input 
+         				 v-model="form.address" 
+          						placeholder="请输入详细地址" 
+          						rows="3"
+         			 			type="textarea"
+       					 			/>
+        					<!-- 引入语音识别组件 -->
+        					<VoiceInputAddress 
+          					@address-recognized="handleAddressRecognized"
+       						 />
+      				</el-form-item>
 				</el-col>
 			</el-form>
 			<template #footer>
@@ -42,12 +55,15 @@
 		getCurrentInstance,
 		defineEmits
 	} from 'vue';
+	import VoiceInputAddress from '@/components/VoiceInputAddress.vue';
+
 	const context = getCurrentInstance()?.appContext.config.globalProperties;
 	const id = ref(0)
 	const form = ref({})
 	const formRef = ref(null)
 	const formVisible = ref(false)
 	const formTitle = ref('')
+	const showVoiceInput =ref(false)
 	const resetForm = () => {
 		form.value = {
 			userid: context?.$toolUtil.storageGet('userid'),
@@ -88,6 +104,13 @@
 			trigger: 'blur'
 		}],
 	})
+	// 直接接收语音识别处理后的地址（无需后端接口）
+	const handleAddressRecognized = (address) => {
+  		form.value.address = address;
+  		// 使用上下文工具类显示提示，修复$toolUtil未定义问题
+  		context?.$toolUtil.message('地址识别成功', 'success'); // 修复此处
+  		showVoiceInput.value = false;
+	}
 	const save = () => {
 		formRef.value.validate((valid) => {
 			if (valid) {

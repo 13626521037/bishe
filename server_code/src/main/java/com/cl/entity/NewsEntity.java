@@ -22,7 +22,7 @@ import com.baomidou.mybatisplus.enums.IdType;
 
 
 /**
- * 商品资讯
+ * 校园资讯
  * 数据库通用操作实体类（普通增删改查）
  * @author 
  * @email 

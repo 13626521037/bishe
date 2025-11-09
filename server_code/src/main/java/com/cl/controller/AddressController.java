@@ -52,9 +52,16 @@ public class AddressController {
     private AddressService addressService;
 
 
-
-    
-
+    @RequestMapping("/normalize")
+    public R normalizeAddress(@RequestParam String text) {
+        try {
+            // 实现地址标准化逻辑（例如调用第三方API或自定义处理）
+            String normalizedAddress = text.replace("。", ""); // 示例：去除中文句号
+            return R.ok().put("data", normalizedAddress);
+        } catch (Exception e) {
+            return R.error("地址标准化失败：" + e.getMessage());
+        }
+    }
 
     /**
      * 后端列表

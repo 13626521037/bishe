@@ -37,7 +37,7 @@
 			id.value = refid
 			getInfo()
 		}
-		formTitle.value = '查看商品资讯'
+		formTitle.value = '查看校园资讯'
 		formVisible.value = true
 	}
 	//声明父级调用

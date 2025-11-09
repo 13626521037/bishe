@@ -11,7 +11,7 @@ import com.cl.entity.view.NewsView;
 
 
 /**
- * 商品资讯
+ * 校园资讯
  *
  * @author 
  * @email 

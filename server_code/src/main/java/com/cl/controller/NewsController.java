@@ -39,7 +39,7 @@ import com.cl.utils.CommonUtil;
 import java.io.IOException;
 
 /**
- * 商品资讯
+ * 校园资讯
  * 后端接口
  * @author 
  * @email 
@@ -100,7 +100,7 @@ public class NewsController {
         EntityWrapper< NewsEntity> ew = new EntityWrapper< NewsEntity>();
  		ew.allEq(MPUtil.allEQMapPre( news, "news")); 
 		NewsView newsView =  newsService.selectView(ew);
-		return R.ok("查询商品资讯成功").put("data", newsView);
+		return R.ok("查询校园资讯成功").put("data", newsView);
     }
 	
     /**

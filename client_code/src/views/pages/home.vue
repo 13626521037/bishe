@@ -137,10 +137,10 @@
 			shangpinxinxiHomeList.value = res.data.data.list
 		})
 	}
-	//商品资讯弹窗
+	//校园资讯弹窗
 	import formModel from './news/formModel'
 	const newsFormModelRef = ref(null)
-	//商品资讯
+	//校园资讯
 	const newsList = ref([])
 	const getNewsList = () => {
 		context?.$http({
@@ -175,7 +175,7 @@
 		getshangpinxinxiRecomList()
 		//商品信息首页展示
 		getshangpinxinxiHomeList()
-		//商品资讯
+		//校园资讯
 		getNewsList()
 	}
 	init()

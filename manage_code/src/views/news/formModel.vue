@@ -63,7 +63,7 @@
 	const emit = defineEmits(['formModelChange'])
 	//基础信息
 	const tableName = 'news'
-	const formName = '111111111111111111'
+	const formName = ''
 	//基础信息
 	//form表单
 	const form = ref({})

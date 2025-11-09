@@ -67,7 +67,7 @@
 	const context = getCurrentInstance()?.appContext.config.globalProperties;
 	//基础信息
 	const tableName = 'news'
-	const formName = '商品资讯'
+	const formName = '校园资讯'
 	const router = useRouter()
 	const route = useRoute()
 	//基础信息
