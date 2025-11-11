@@ -68,6 +68,13 @@
 					<span class="homeList_more_text">查看更多</span>
 				</div>
 			</div>
+			<div class="function_card" @click="$router.push('/index/aiGenerate')">
+  				<div class="card_icon">
+    				<i class="el-icon-edit-outline"></i>
+  				</div>
+  				<div class="card_title">AI文本生成</div>
+  				<div class="card_desc">智能生成各类文案内容</div>
+			</div>
 			<!-- 校园资讯 -->
 			<div class="newsList_view">
 				<div class="newsList_title">校园资讯</div>
@@ -1243,4 +1250,31 @@
 		}
 	}
 	// 首页展示
+.function_card {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  &:hover {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+  }
+  .card_icon {
+    font-size: 24px;
+    color: #19a97b;
+    margin-bottom: 10px;
+  }
+  .card_title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+  .card_desc {
+    font-size: 12px;
+    color: #999;
+  }
+}
 </style>

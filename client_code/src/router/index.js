@@ -88,7 +88,15 @@ const routes = [{
 		, {
 			path: 'ordersList',
 			component: ordersList
-		}
+		},
+		{
+			path: 'aiGenerate',
+			name: 'aiGenerate',
+			component: () => import('@/views/pages/ai/generate.vue'),
+			meta: {
+			  title: 'AI文本生成'
+			}
+		  }
 		]
 	},
 	{
