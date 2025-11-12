@@ -27,8 +27,8 @@ public class AiGenerateServiceImpl extends ServiceImpl<AiGenerateDao, AiGenerate
         return new PageUtils(page);
     }
 
-//    @Override
-//    public List<AiGenerateView> selectListView(Wrapper<AiGenerateEntity> wrapper) {
-//        return baseMapper.selectListView(wrapper);
-//    }
+    @Override
+    public List<AiGenerateView> selectListView(Wrapper<AiGenerateEntity> wrapper) {
+        return baseMapper.selectListView(wrapper);
+    }
 }

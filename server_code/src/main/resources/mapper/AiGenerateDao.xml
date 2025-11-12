@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 命名空间必须与Dao接口全路径一致 -->
+<mapper namespace="com.cl.dao.AiGenerateDao">
+
+    <!-- 查询视图列表 -->
+    <select id="selectListView" resultType="com.cl.entity.view.AiGenerateView">
+        SELECT
+        id, prompt, `result`, userid, createtime
+        FROM ai_generate
+        <where>
+            ${ew.sqlSegment} <!-- 这里会使用 @Param("ew") 指定的参数 -->
+        </where>
+    </select>
+
+</mapper>

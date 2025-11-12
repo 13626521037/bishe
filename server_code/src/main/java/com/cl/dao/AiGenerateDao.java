@@ -19,11 +19,12 @@ import com.cl.entity.view.AiGenerateView;
  */
 public interface AiGenerateDao extends BaseMapper<AiGenerateEntity> {
 
-    List<AiGenerateView> selectListView(@Param("ew") Wrapper<AiGenerateEntity> wrapper);
+//    List<AiGenerateView> selectListView(@Param("ew") Wrapper<AiGenerateEntity> wrapper);
 
     List<AiGenerateView> selectListView(Pagination page, @Param("ew") Wrapper<AiGenerateEntity> wrapper);
 
     AiGenerateView selectView(@Param("ew") Wrapper<AiGenerateEntity> wrapper);
 
-
+    // 声明查询视图列表的方法（与Service层对应）
+    List<AiGenerateView> selectListView(@Param("ew") Wrapper<AiGenerateEntity> wrapper);
 }

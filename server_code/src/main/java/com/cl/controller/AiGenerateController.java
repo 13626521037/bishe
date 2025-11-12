@@ -1,8 +1,11 @@
 package com.cl.controller;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import javax.servlet.http.HttpServletRequest;
+
+import com.cl.entity.view.AiGenerateView;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -69,10 +72,12 @@ public class AiGenerateController {
         }
 
         EntityWrapper<AiGenerateEntity> ew = new EntityWrapper<>();
-        ew.eq("userid", userId).orderBy("createtime", false);
+        ew.eq("userid", userId)
+                .orderBy("createtime", false);
 
-        PageUtils page = aiGenerateService.queryPage((Map<String, Object>) MPUtil.sort(MPUtil.between(ew, params), params));
-        return R.ok().put("data", page);
+        // 查询视图列表（参考ShangpinxinxiController的selectListView用法）
+        List<AiGenerateView> historyList = aiGenerateService.selectListView(ew);
+        return R.ok().put("data", historyList);
     }
 
     /**

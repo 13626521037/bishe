@@ -72,8 +72,8 @@
   				<div class="card_icon">
     				<i class="el-icon-edit-outline"></i>
   				</div>
-  				<div class="card_title">AI文本生成</div>
-  				<div class="card_desc">智能生成各类文案内容</div>
+  				<div class="card_title">AI问答</div>
+  				<div class="card_desc">智能问答</div>
 			</div>
 			<!-- 校园资讯 -->
 			<div class="newsList_view">
